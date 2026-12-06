@@ -67,17 +67,28 @@ export default function RootLayout({
             __html: `
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
+// EEA + UK + CH: analytics denied until the visitor accepts.
 gtag('consent', 'default', {
   ad_storage: 'denied',
   ad_user_data: 'denied',
   ad_personalization: 'denied',
   analytics_storage: 'denied',
+  region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'],
   wait_for_update: 500
+});
+// Everywhere else: analytics granted by default (opt-out via the banner); ads stay denied.
+gtag('consent', 'default', {
+  ad_storage: 'denied',
+  ad_user_data: 'denied',
+  ad_personalization: 'denied',
+  analytics_storage: 'granted'
 });
 gtag('set', 'ads_data_redaction', true);
 try {
   if (localStorage.getItem('ibr_cookie_consent') === 'granted') {
     gtag('consent', 'update', { analytics_storage: 'granted' });
+  } else if (localStorage.getItem('ibr_cookie_consent') === 'denied') {
+    gtag('consent', 'update', { analytics_storage: 'denied' });
   }
 } catch (e) {}
 gtag('js', new Date());

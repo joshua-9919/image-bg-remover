@@ -62,7 +62,7 @@ export default function CookieConsent() {
     <div className="fixed inset-x-0 bottom-0 z-50 border-t border-gray-200 bg-white/95 shadow-lg backdrop-blur-sm">
       <div className="mx-auto flex max-w-6xl flex-col items-center gap-4 px-4 py-4 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-sm leading-6 text-gray-600">
-          We use Google Analytics cookies for aggregate analytics only if you accept.{" "}
+          Google Analytics sets cookies for aggregate analytics only if you accept in the EEA, UK and Switzerland; elsewhere it is on unless you decline.{" "}
           <Link href="/privacy" className="font-medium text-purple-700 hover:underline">
             Privacy Policy
           </Link>
